@@ -140,7 +140,7 @@ def retrain_full_data(
     targets_np: np.ndarray,
     best_epoch: int,
 ) -> Tuple[nn.Module, float, List[dict]]:
-    """重新初始化同seed模型，在全部4个run窗口上训练best_epoch轮，用于最终EC。"""
+    
     set_seed(seed)
     model = build_model()
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=l2)
