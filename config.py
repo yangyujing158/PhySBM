@@ -15,9 +15,8 @@ grad_clip = 5.0
 # HCP TR 与衰减初始化
 TR_SEC = 0.72
 DT = TR_SEC
-INIT_DECAY = 0.2 / TR_SEC  # 使 1 - dt*lambda = 0.8，与旧版 dt=1, lambda=0.2 初始保留率一致
+INIT_DECAY = 0.2 / TR_SEC  
 
-# 原始NPI扰动：delta_i = 0.5 * std(x_i)，正向扰动，不除以delta
 PERTURB_STD_FACTOR = 0.5
 NORMALIZE_BY_DELTA = False
 PERTURB_SOURCE_CHUNK = 16
