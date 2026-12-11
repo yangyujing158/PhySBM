@@ -84,14 +84,12 @@ class ANN_MOU_INFORMED_NPI(nn.Module):
         )
 
         # C_phi：跨脑区传播矩阵
-        # 方向约定:
-        # C_phi[target, source]
-        # 即 C_phi[i, k] 表示 source k -> target i 的传播参数
+     
         if c_nonnegative or not use_bias or mask is not None:
             raise ValueError("Only the formal signed, unmasked, biased model is supported.")
         self.C_raw = nn.Parameter(torch.randn(output_dim, output_dim) * c_init_scale)
 
-        # Lambda：自身衰减参数，要求为正
+        # Lambda：自身衰减参数
         inv_softplus = math.log(math.exp(init_decay) - 1.0)
 
         self.log_lambda = nn.Parameter(
@@ -104,7 +102,7 @@ class ANN_MOU_INFORMED_NPI(nn.Module):
             mode=response_mode,
         )
 
-        # 区域偏置项，类似 MOU 里的外部输入 e_i
+        # 区域偏置项
         self.bias = nn.Parameter(torch.zeros(output_dim))
 
         # 去掉自连接
@@ -117,17 +115,10 @@ class ANN_MOU_INFORMED_NPI(nn.Module):
         self.to(device)
 
     def positive_lambda(self):
-        """
-        保证 lambda_i > 0
-        """
+        
         return F.softplus(self.log_lambda) + 1e-6
 
     def C_matrix(self):
-        """
-        返回真正参与传播的 C_phi。
-
-        C_phi[target, source]
-        """
 
         C = self.C_raw
 
@@ -137,13 +128,6 @@ class ANN_MOU_INFORMED_NPI(nn.Module):
         return C
 
     def forward(self, x, return_aux=False):
-        """
-        输入:
-            x: [B, steps*N] 或 [steps*N]
-
-        输出:
-            pred: [B, N] 或 [N]
-        """
 
         single_input = False
 
@@ -203,13 +187,6 @@ class ANN_MOU_INFORMED_NPI(nn.Module):
 
 
 def get_internal_C(model):
-    """
-    获取 MOU-informed NPI 的内部传播矩阵 C_phi。
-
-    注意:
-        C_phi 不是最终 EC。
-        Final EC is estimated by perturbation.py.
-    """
 
     if not hasattr(model, "C_matrix"):
         raise ValueError("This model does not have C_matrix().")
