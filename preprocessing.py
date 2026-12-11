@@ -1,22 +1,6 @@
 import numpy as np
 
 def multi2one(time_series, steps):
-    """
-    Split the data into input-output pairs.
-
-    输入:
-        time_series: [T, N]
-        steps: 使用几个历史时间点
-
-    输出:
-        input_X:  [T-steps, steps*N]
-        target_Y: [T-steps, N]
-
-    示例:
-        steps=3 时:
-        input = [x_{t-2}, x_{t-1}, x_t]
-        target = x_{t+1}
-    """
 
     n_area = time_series.shape[1]
     n_step = time_series.shape[0]
@@ -32,10 +16,6 @@ def multi2one(time_series, steps):
 
 
 def zscore_ts(time_series, eps=1e-6):
-    """
-    对每个脑区的时间序列做 z-score。
-    建议 fMRI 输入先标准化。
-    """
 
     mean = np.mean(time_series, axis=0, keepdims=True)
     std = np.std(time_series, axis=0, keepdims=True)
